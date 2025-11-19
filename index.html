@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SeatBeacon — نظام الطوارئ الحقيقي</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<div class="app">
+
+<!-- اليسار -->
+<div class="left">
+
+<div class="card">
+<h1>SeatBeacon — لوحة الطوارئ</h1>
+
+<div class="small">
+حالة الاتصال:
+<span id="wsStatus" class="chip">— محاكاة —</span>
+</div>
+
+<div class="controls">
+    <button id="simulateAlert">محاكاة كرسي 🔘</button>
+    <button id="clearAlerts" class="ghost">مسح الكل</button>
+</div>
+
+<div id="alertsList" class="list"></div>
+</div>
+
+
+<div class="card">
+    <div class="row">
+
+        <div style="flex:1">
+            <div class="small">تفاصيل الحالة</div>
+            <div id="selectedInfo" style="margin-top:6px" class="small">
+                اختر بلاغًا من القائمة
+            </div>
+        </div>
+
+        <div style="width:140px">
+            <div class="small">أقرب مستشفيات</div>
+            <div id="hospitals"></div>
+        </div>
+
+    </div>
+</div>
+
+</div> <!-- نهاية left -->
+
+
+<!-- خريطة الملعب -->
+<div class="mapwrap card">
+
+<div class="row" style="justify-content:space-between">
+    <div class="info">
+        <div class="small">خريطة الملعب — تحديد موقع الحالة</div>
+        <div class="row">
+            <div class="chip" id="selectedSeat">—</div>
+            <div class="chip" id="etaChip">ETA: -</div>
+        </div>
+    </div>
+
+    <div class="small">
+        نظام: <strong>استجابة سريعة</strong>
+    </div>
+</div>
+
+<!-- SVG -->
+<svg id="stadiumSvg" viewBox="0 0 1000 600">
+
+<rect x="30" y="40" width="940" height="520" rx="30" fill="#062b3b" />
+<ellipse cx="500" cy="320" rx="260" ry="150" fill="#0b3f2e" />
+
+<g id="seats"></g>
+
+<path id="routePath" class="route" d="" />
+
+<circle id="patientMarker" class="marker" cx="-10" cy="-10" r="10" style="display:none"/>
+<circle id="responderMarker" class="marker-safe" cx="80" cy="520" r="10"/>
+
+</svg>
+
+<div class="row" style="margin-top:8px;">
+    <button id="gotoPatient" class="ghost">إظهار الطريق</button>
+    <button id="clearRoute" class="ghost">مسح</button>
+    <div style="flex:1"></div>
+</div>
+
+</div> <!-- نهاية mapwrap -->
+
+</div> <!-- نهاية app -->
+
+<script src="script.js"></script>
+</body>
+</html>
